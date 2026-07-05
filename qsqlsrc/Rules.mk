@@ -1,4 +1,5 @@
-DEPARTMENT.FILE: department.table
-EMPLOYEE.FILE: employee.table
-POPDEPT.PGM: popdept.sqlprc DEPARTMENT.FILE
-POPEMP.PGM: popemp.sqlprc EMPLOYEE.FILE DEPARTMENT.FILE
+# SQL tables and stored procedures are deployed directly to Db2 for i.
+# They are not compiled by rpgc.
+#
+# Tables:  employee.table, department.table
+# Procs:   popdept.sqlprc, popemp.sqlprc

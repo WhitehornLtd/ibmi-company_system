@@ -4,3 +4,12 @@
 .theia
 .elias
 .env
+
+# build output
+.build/
+dist/
+out/
+err.log
+
+vendor/*
+!vendor/README.txt
