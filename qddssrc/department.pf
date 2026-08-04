@@ -1,0 +1,10 @@
+     A* Physical-file DDS mirroring qsqlsrc/department.table.
+     A* Used only for compile-time ExtName('DEPARTMENT') resolution when a
+     A* live Db2 for i catalog is not supplied via --verify-jdbc-url.
+     A* Not an RPG source change: same schema the catalog would return.
+     A          R DEPARTMENT
+     A            DEPTNO         3A
+     A            DEPTNAME      36A         VARLEN
+     A            MGRNO          6A
+     A            ADMRDEPT       3A
+     A            LOCATION      16A

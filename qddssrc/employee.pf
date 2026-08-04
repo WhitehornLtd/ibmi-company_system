@@ -1,0 +1,19 @@
+     A* Physical-file DDS mirroring qsqlsrc/employee.table.
+     A* Used only for compile-time ExtName('EMPLOYEE') resolution when a
+     A* live Db2 for i catalog is not supplied via --verify-jdbc-url.
+     A* Not an RPG source change: same schema the catalog would return.
+     A          R EMPLOYEE
+     A            EMPNO          6A
+     A            FIRSTNME      12A         VARLEN
+     A            MIDINIT        1A
+     A            LASTNAME      15A         VARLEN
+     A            WORKDEPT       3A
+     A            PHONENO        4A
+     A            HIREDATE        L
+     A            JOB            8A
+     A            EDLEVEL        4B 0
+     A            SEX            1A
+     A            BIRTHDATE       L
+     A            SALARY         9P 2
+     A            BONUS          9P 2
+     A            COMM           9P 2
