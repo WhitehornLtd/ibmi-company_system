@@ -70,13 +70,13 @@ public final class CompanyService {
     /** Department detail via the empdet nomain export. Empty if not found. */
     public Optional<Dto.DepartmentDetail> getDepartment(String deptNo) throws SQLException {
         return withEmpdet(e -> {
-            e.getDeptDetail(new RpgString(deptNo, 3));
-            if (!e.__ret_GETDEPTDETAIL$found) return Optional.empty();
+            var r = e.getDeptDetail(new RpgString(deptNo, 3));
+            if (!r.found) return Optional.empty();
             return Optional.of(new Dto.DepartmentDetail(
                     deptNo.trim(),
-                    e.__ret_GETDEPTDETAIL$deptname,
-                    e.__ret_GETDEPTDETAIL$location,
-                    decimal(e.__ret_GETDEPTDETAIL$totalsalaries)));
+                    r.deptname,
+                    r.location,
+                    decimal(r.totalsalaries)));
         });
     }
 
@@ -89,7 +89,7 @@ public final class CompanyService {
      */
     public List<Dto.Employee> listEmployees(String deptNo) {
         EMPLOYEES prog = new EMPLOYEES();
-        prog._param_DEPTNO = new RpgString(deptNo, 3);   // *ENTRY parm, read at run() start
+        prog._param_0_DEPTNO = new RpgString(deptNo, 3);   // *ENTRY parm, read at run() start
         ListCapture cap = new ListCapture().exitKey(12); // EMPLOYEES exits on F12
         host.run(prog, cap);
         List<Dto.Employee> out = new ArrayList<>();
@@ -105,12 +105,12 @@ public final class CompanyService {
     /** Employee detail via the empdet nomain export. Empty if not found. */
     public Optional<Dto.EmployeeDetail> getEmployee(String empNo) throws SQLException {
         return withEmpdet(e -> {
-            e.getEmployeeDetail(new RpgString(empNo, 6));
-            if (!e.__ret_GETEMPLOYEEDETAIL$found) return Optional.empty();
+            var r = e.getEmployeeDetail(new RpgString(empNo, 6));
+            if (!r.found) return Optional.empty();
             return Optional.of(new Dto.EmployeeDetail(
                     empNo.trim(),
-                    e.__ret_GETEMPLOYEEDETAIL$name,
-                    decimal(e.__ret_GETEMPLOYEEDETAIL$netincome)));
+                    r.name,
+                    decimal(r.netincome)));
         });
     }
 
@@ -121,7 +121,7 @@ public final class CompanyService {
      */
     public Dto.CreateResult createEmployee(String deptNo, Dto.NewEmployee body) {
         NEWEMP prog = new NEWEMP();
-        prog._param_CURRENTDEPARTMENT = new RpgString(deptNo, 3);
+        prog._param_0_CURRENTDEPARTMENT = new RpgString(deptNo, 3);
 
         FormSubmit form = FormSubmit.into("DETAIL")
                 .set("XFIRST", body.firstName())
